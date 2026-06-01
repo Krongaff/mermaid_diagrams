@@ -12,7 +12,7 @@ graph TD
 
     %% Phase 1
     subgraph Phase1 [Phase 1: Getting Started]
-        A[1. Define the Association Boundary: St Mary's Estate]:::step --> B[2. Assign 6+ Committee Volunteers to sign up up members via their email addresses]:::step
+        A[1. Define the Association Boundary: St Mary's Estate]:::step --> B[2. Assign 6+ Committee Volunteers to sign up members via their email addresses]:::step
         B --> C[3. Notify Landlord/Managing Agent of Intent]:::step
     end
 
