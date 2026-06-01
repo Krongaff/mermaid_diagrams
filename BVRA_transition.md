@@ -12,7 +12,7 @@ graph TD
 
     %% Phase 1
     subgraph Phase1 [Phase 1: Getting Started]
-        A[1. Define Building Boundary]:::step --> B[2. Check Local Interest & Recruit 6+ Committee Volunteers]:::step
+        A[1. Define the Association Boundary: St Mary's Estate]:::step --> B[2. Check Local Interest & Recruit 6+ Committee Volunteers]:::step
         B --> C[3. Notify Landlord/Managing Agent of Intent]:::step
     end
 
