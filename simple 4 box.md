@@ -12,5 +12,6 @@ subgraph two
     D[canvas for member signup] --> E[keep email list secure]
     E --> F[get socie working propertly and pay for 'plus']
     F --> G[link to Socie from Whatsapp]
+   G --> H[link to Socie from Whatsapp]
 end
  ```
