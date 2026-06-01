@@ -8,7 +8,7 @@ graph TD
     classDef success fill:#e6f9ec,stroke:#2ed573,stroke-width:2px,color:#000000;
     classDef failure fill:#ffe6e6,stroke:#ff4757,stroke-width:2px,color:#000000;
 
-    linkStyle 1 stroke:blue,stroke-width:4px;
+    linkStyle  stroke:blue,stroke-width:4px;
 
     %% Phase 1
     subgraph Phase1 [Phase 1: Getting Started]
