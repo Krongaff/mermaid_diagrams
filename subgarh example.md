@@ -11,7 +11,7 @@ flowchart TB
     subgraph three
     c1-->c2
     subgraph four
-    d1--d2
+    d1-->d2
 
     end
  ```
