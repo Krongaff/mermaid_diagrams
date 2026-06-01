@@ -1,7 +1,7 @@
 
  ```mermaid
 
-flowchart LR
+flowchart TB
     A[keep a list of transcripts] --> B[do an ai summary]
     B --> C[To-do 3]
     C --> D[To-do 4]
