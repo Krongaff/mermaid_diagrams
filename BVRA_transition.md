@@ -3,8 +3,8 @@
 graph TD
     %% Custom Styles
     classDef phase fill:#f4f4f6,stroke:#707072,stroke-width:2px,stroke-dasharray: 5 5,color:#000000;
-    classDef step fill:#ffffff,stroke:#1a1a1a,stroke-width:1.5px;
-    classDef choice fill:#fffde6,stroke:#d4af37,stroke-width:1.5px;
+    classDef step fill:#ffffff,stroke:#1a1a1a,stroke-width:1.5px,color:#000000;
+    classDef choice fill:#fffde6,stroke:#d4af37,stroke-width:1.5px,color:#000000;
     classDef success fill:#e6f9ec,stroke:#2ed573,stroke-width:2px;
     classDef failure fill:#ffe6e6,stroke:#ff4757,stroke-width:2px;
 
