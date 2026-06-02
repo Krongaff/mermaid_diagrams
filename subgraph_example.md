@@ -1,6 +1,6 @@
 ```mermaid
 graph TD;
-a[Write flyer];
+a[Write flyer]..>A[Agree on procedure];
  A[Agree on procedure]--->B[Assign roles]
 B[Assign roles]--->C[Get signatures];
 C[Get signatures]--->D[60% or more];
