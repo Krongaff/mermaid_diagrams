@@ -62,9 +62,4 @@ graph LR
 
     %% Assign Phase Styles
     class Phase1,Phase2,Phase3,Phase4 phase;
-
-    end
-
-    %% Assign Phase Styles
-    class Phase1,Phase2,Phase3,Phase4 phase;
 ```
