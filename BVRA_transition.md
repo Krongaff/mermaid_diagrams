@@ -1,4 +1,13 @@
 ``` mermaid
+%%{init: {
+  'theme': 'base',
+  'flowchart': {
+    'diagramPadding': 10,
+    'nodeSpacing': 30,
+    'rankSpacing': 40,
+    'curve': 'basis'
+  }
+}}%%
 graph LR
     %% Custom Styles
     classDef phase fill:#f4f4f6,stroke:#707072,stroke-width:2px,stroke-dasharray: 5 5,color:#000000;
