@@ -1,6 +1,7 @@
 ```mermaid
 graph TD;
-    A[Agree on procedure]--->B[Assign roles]
+a[Write flyer];
+ A[Agree on procedure]--->B[Assign roles]
 B[Assign roles]--->C[Get signatures];
 C[Get signatures]--->D[60% or more];
     Process_2--->Subprocess_21;
