@@ -15,6 +15,7 @@ graph TB
     classDef choice fill:#fffde6,stroke:#d4af37,stroke-width:1.5px,color:#000000;
     classDef success fill:#e6f9ec,stroke:#2ed573,stroke-width:2px,color:#000000;
     classDef failure fill:#ffe6e6,stroke:#ff4757,stroke-width:2px,color:#000000;
+    classDef invisible display:none;
 
     linkStyle default stroke:black,stroke-width:2px;
 
@@ -25,12 +26,18 @@ graph TB
         B --> C[3. Notify Landlord/<br/>Managing Agent of Intent]:::step
     end
 
+    %% Vertical Spacer 1
+    spacer1[ ]:::invisible
+
     %% Phase 2
     subgraph Phase2 [Phase 2: Setting up Constitution]
         direction LR
         D[4. Hold Inaugural Meeting<br/>for All Leaseholders]:::step --> E[5. Vote to Adopt<br/>Constitution Template]:::step
         E --> F[6. Elect Officers:<br/>Chair, Secretary & Treasurer]:::step
     end
+
+    %% Vertical Spacer 2
+    spacer2[ ]:::invisible
 
     %% Phase 3
     subgraph Phase3 [Phase 3: Legal Recognition]
@@ -47,6 +54,9 @@ graph TB
         L --> G
     end
 
+    %% Vertical Spacer 3
+    spacer3[ ]:::invisible
+
     %% Phase 4
     subgraph Phase4 [Phase 4: Launching Operations]
         direction LR
@@ -54,10 +64,8 @@ graph TB
         N --> O[13. Hold Democratic AGM<br/>Every 12-15 months]:::step
     end
 
-    %% Clean Flow Links Between the Vertically Stacked Phases
-    C -. Flow .-> D
-    F -. Flow .-> G
-    I -. Flow .-> M
+    %% Enforce the Vertical Stack using the Hidden Spacers
+    Phase1 --> spacer1 --> Phase2 --> spacer2 --> Phase3 --> spacer3 --> Phase4
 
     %% Assign Phase Styles
     class Phase1,Phase2,Phase3,Phase4 phase;
