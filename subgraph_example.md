@@ -1,6 +1,6 @@
 ```mermaid
 graph TD;
-    Process_1--->subprocess_11;
+    Agree_on_procedure--->Assign_roles;
 
     Process_2--->Subprocess_21;
     Subprocess_21---Subprocess_22;
