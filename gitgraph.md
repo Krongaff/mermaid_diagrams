@@ -1,3 +1,4 @@
+``` mermaid
     gitGraph
        commit
        commit
@@ -8,3 +9,4 @@
        checkout main
        commit
        commit
+```
