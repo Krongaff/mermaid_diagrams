@@ -3,8 +3,8 @@
   'theme': 'base',
   'flowchart': {
     'diagramPadding': 10,
-    'nodeSpacing': 30,
-    'rankSpacing': 40,
+    'nodeSpacing': 20,
+    'rankSpacing': 30,
     'curve': 'basis'
   }
 }}%%
@@ -26,15 +26,13 @@ graph LR
 
     %% Phase 2
     subgraph Phase2 [Phase 2: Setting up Constitution]
-        C --> D[4. Hold Inaugural Meeting<br/>for All Leaseholders]:::step
-        D --> E[5. Vote to Adopt<br/>Constitution Template]:::step
+        D[4. Hold Inaugural Meeting<br/>for All Leaseholders]:::step --> E[5. Vote to Adopt<br/>Constitution Template]:::step
         E --> F[6. Elect Officers:<br/>Chair, Secretary & Treasurer]:::step
     end
 
     %% Phase 3
     subgraph Phase3 [Phase 3: Legal Recognition]
-        F --> G[7. Collect Membership Forms<br/>Target: 50%+ of service charge payers]:::step
-        G --> H[8. Send Application &<br/>Member List to Landlord]:::step
+        G[7. Collect Membership Forms<br/>Target: 50%+ of service charge payers]:::step --> H[8. Send Application &<br/>Member List to Landlord]:::step
         H --> Q{Landlord<br/>Decision?}:::choice
         
         Q -->|Approved| I[9. Official Recognition<br/>Granted Successfully!]:::success
@@ -48,9 +46,23 @@ graph LR
 
     %% Phase 4
     subgraph Phase4 [Phase 4: Launching Operations]
-        I --> M[11. Open Community Bank Account<br/>Dual-signatory required]:::step
-        M --> N[12. Manage Service Charge<br/>Consultations & Sec 20 Notices]:::step
+        M[11. Open Community Bank Account<br/>Dual-signatory required]:::step --> N[12. Manage Service Charge<br/>Consultations & Sec 20 Notices]:::step
         N --> O[13. Hold Democratic AGM<br/>Every 12-15 months]:::step
+    end
+
+    %% Structural Links to Stack the Subgraphs Vertically
+    Phase1 --> Phase2
+    Phase2 --> Phase3
+    Phase3 --> Phase4
+
+    %% Logical Flow Links Between Phases
+    C -. Flow .-> D
+    F -. Flow .-> G
+    I -. Flow .-> M
+
+    %% Assign Phase Styles
+    class Phase1,Phase2,Phase3,Phase4 phase;
+
     end
 
     %% Assign Phase Styles
