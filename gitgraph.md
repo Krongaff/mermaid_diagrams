@@ -3,12 +3,12 @@
 gitGraph
    commit id: "2026"
    commit id: "2026-March EGM cancelled"
- commit id: "2026-December: Founded"
- commit id: "2025-December: "
- commit id: "2026-December: Founded"
+   commit id: "2026-May EGM called: Not carried"
+   commit id: "2026-May EGM minutes issued: "
+   commit id: "2026-June bvra meeting: Ivana"
    branch details
    checkout details
-   commit id: "2025-December: "
+   commit id: "2026-June: "
 
 
 ```
