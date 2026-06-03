@@ -9,6 +9,8 @@ gitGraph
    branch details
    checkout details
    commit id: "2026-June: "
-
+  branch more
+   checkout more
+   commit id: "2026-June: "
 
 ```
