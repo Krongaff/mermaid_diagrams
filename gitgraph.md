@@ -4,7 +4,7 @@ gitGraph
    commit id: "2025-December: Founded"
    commit id: "2026-March EGM cancelled"
    branch details
-   checkout develop
+   checkout details
    commit id: "2025-December: "
 
 
