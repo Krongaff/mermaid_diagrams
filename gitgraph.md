@@ -5,7 +5,7 @@ gitGraph
    commit id: "2025-FEB"
    commit id: "2025-MAR"
    commit id: "2025-APR"
-   commit id: "2025-MAY"
+   commit id: "2025-MAY": EGM -4 new directors
    commit id: "2026"
    commit id: "2026-March EGM cancelled"
    commit id: "2026-May EGM called: Not carried"
