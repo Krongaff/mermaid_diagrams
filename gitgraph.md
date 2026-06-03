@@ -1,10 +1,11 @@
 ``` mermaid
-%%{init: { 'log' : { 'mainBranchName': 'production' } } }%%
+%%{init: { 'gitGraph': { 'mainBranchName': 'production' } } }%%
 gitGraph
    commit
    commit
    branch develop
    checkout develop
    commit
+
 
 ```
