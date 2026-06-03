@@ -1,8 +1,8 @@
 ``` mermaid
 %%{init: { 
   'theme': 'base', 
+  'themeCSS': 'svg { background-color: #ffffff !important; } .canvas { background-color: #ffffff !important; }',
   'themeVariables': {
-    'mainBkg': '#ffffff',
     'background': '#ffffff',
     'git0': '#000000',
     'git1': '#000000',
