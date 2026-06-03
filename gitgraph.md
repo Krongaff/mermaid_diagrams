@@ -1,4 +1,18 @@
 ``` mermaid
+%%{init: { 'theme': 'base', 'themeVariables': {
+    'background': '#ffffff',
+    'git0': '#000000',
+    'git1': '#000000',
+    'git2': '#000000',
+    'gitBranchLabel0': '#ffffff',
+    'gitBranchLabel1': '#ffffff',
+    'gitBranchLabel2': '#ffffff',
+    'gitBranchLabelText0': '#000000',
+    'gitBranchLabelText1': '#000000',
+    'gitBranchLabelText2': '#000000',
+    'commitLabelColor': '#000000',
+    'commitLabelBackground': '#ffffff'
+}}}%%
 %%{init: { 'gitGraph': { 'mainBranchName': 'bvl timeline' } } }%%
 gitGraph
    commit id: "2025 -JAN"
