@@ -1,5 +1,8 @@
 ``` mermaid
-%%{init: { 'theme': 'base', 'themeVariables': {
+%%{init: { 
+  'theme': 'base', 
+  'themeVariables': {
+    'mainBkg': '#ffffff',
     'background': '#ffffff',
     'git0': '#000000',
     'git1': '#000000',
@@ -12,7 +15,8 @@
     'gitBranchLabelText2': '#000000',
     'commitLabelColor': '#000000',
     'commitLabelBackground': '#ffffff'
-}}}%%
+  }
+}}%%
 %%{init: { 'gitGraph': { 'mainBranchName': 'bvl timeline' } } }%%
 gitGraph
    commit id: "2025 -JAN"
