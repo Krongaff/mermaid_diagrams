@@ -10,7 +10,7 @@ gitGraph
    commit id: "2026-March EGM cancelled"
    commit id: "2026-May EGM called: Not carried"
    commit id: "2026-May EGM minutes issued: "
-   commit id: "2026-June bvra meeting: Ivana"
+   commit id: "2026-June bvra meeting: @ Ivana's"
    branch details
    checkout details
    commit id: "2026-June: "
