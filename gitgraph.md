@@ -2,10 +2,10 @@
 %%{init: { 'gitGraph': { 'mainBranchName': 'bvl timeline' } } }%%
 gitGraph
    commit id: "2025-December: Founded"
-   commit id: "2026-March EGM cancelled: 50 Members"
-   branch develop
+   commit id: "2026-March EGM cancelled"
+   branch details
    checkout develop
-   commit
+   commit id: "2025-December: "
 
 
 ```
