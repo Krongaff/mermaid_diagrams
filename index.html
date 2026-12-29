@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermaid Diagrams — mermaid_diagrams</title>
+<style>
+  :root { --bg:#0b0f17; --card:#ffffff; --muted:#94a3b8; --text:#e2e8f0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px 16px 60px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: var(--muted); margin-bottom: 4px; font-family: ui-monospace, monospace; }
+  .sub a { color: #7dd3fc; text-decoration: none; }
+  .sub a:hover { text-decoration: underline; }
+  .status { font-size: 13px; color: var(--muted); margin: 10px 0 20px; min-height: 1.4em; }
+  .status.err { color: #fca5a5; }
+  .diagram { background: var(--card); color: #111; border-radius: 10px; padding: 16px 18px 20px; margin-bottom: 18px; overflow-x: auto; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .diagram h2 { font-size: 12.5px; color: #334155; font-weight: 700; margin-bottom: 12px; font-family: ui-monospace, monospace; }
+  .diagram h2 a { color: #0369a1; text-decoration: none; }
+  .diagram h2 a:hover { text-decoration: underline; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+  .err { background: #7f1d1d; color: #fecaca; padding: 10px 12px; border-radius: 6px; font-size: 12.5px; margin: 8px 0; }
+  .src { background: #0f172a; color: #cbd5e1; padding: 10px 12px; border-radius: 6px; font-size: 12px; overflow-x: auto; white-space: pre; }
+  .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 40px; }
+  .foot { margin-top: 28px; font-size: 12px; color: #64748b; text-align: center; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Mermaid Diagrams</h1>
+  <div class="sub" id="sub">Loading…</div>
+  <div class="status" id="status"></div>
+  <main id="gallery"></main>
+  <div class="foot">Rendered live from the repository — click a filename to open the source on GitHub.</div>
+</div>
+<script>
+mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+
+const gallery = document.getElementById('gallery');
+const statusEl = document.getElementById('status');
+const subEl = document.getElementById('sub');
+
+function setStatus(msg, isErr) {
+  statusEl.textContent = msg || '';
+  statusEl.classList.toggle('err', !!isErr);
+}
+
+function parseRepo() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('repo')) {
+    const [owner, repo] = q.get('repo').split('/');
+    if (owner && repo) return { owner, repo };
+  }
+  const host = location.hostname;
+  if (!host.endsWith('.github.io')) return null;
+  const owner = host.slice(0, -'.github.io'.length);
+  const parts = location.pathname.split('/').filter(Boolean);
+  if (parts.length === 0) return { owner, repo: host };
+  return { owner, repo: parts[0] };
+}
+
+async function ghJson(url) {
+  const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!res.ok) throw new Error('GitHub API ' + res.status + ' — ' + url);
+  return res.json();
+}
+
+async function getDefaultBranch(owner, repo) {
+  const info = await ghJson(`https://api.github.com/repos/${owner}/${repo}`);
+  return info.default_branch || 'main';
+}
+
+async function getTree(owner, repo, branch) {
+  const data = await ghJson(`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`);
+  if (data.truncated) console.warn('Tree was truncated — some files may be missing.');
+  return data.tree.filter(x => x.type === 'blob').map(x => x.path);
+}
+
+async function getRaw(owner, repo, branch, path) {
+  const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${encodeURI(path)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('raw ' + res.status);
+  return res.text();
+}
+
+function extractDiagrams(text) {
+  const blocks = [];
+  const re = /```(?:mermaid|mmd)\s*\n([\s\S]*?)```/gi;
+  let m;
+  while ((m = re.exec(text))) blocks.push(m[1].trim());
+  if (!blocks.length) {
+    const t = text.trim();
+    if (t && /^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph|journey|mindmap|timeline|quadrantChart|requirementDiagram|C4Context|sankey-beta|xychart-beta|block-beta|packet-beta|architecture-beta|kanban)/im.test(t)) {
+      blocks.push(t);
+    }
+  }
+  return blocks;
+}
+
+async function renderOne(source, container) {
+  const id = 'm' + Math.random().toString(36).slice(2);
+  try {
+    const { svg } = await mermaid.render(id, source);
+    const wrap = document.createElement('div');
+    wrap.className = 'svg-wrap';
+    wrap.innerHTML = svg;
+    container.appendChild(wrap);
+  } catch (e) {
+    const err = document.createElement('div');
+    err.className = 'err';
+    err.textContent = 'Could not render: ' + (e && e.message ? e.message : e);
+    container.appendChild(err);
+    const src = document.createElement('pre');
+    src.className = 'src';
+    src.textContent = source;
+    container.appendChild(src);
+  }
+}
+
+async function main() {
+  const info = parseRepo();
+  if (!info) {
+    subEl.textContent = location.hostname;
+    setStatus('Not on a *.github.io Pages URL — add ?repo=owner/name to the address.', true);
+    return;
+  }
+  subEl.innerHTML = `<a href="https://github.com/${info.owner}/${info.repo}" target="_blank" rel="noopener">${info.owner}/${info.repo}</a>`;
+
+  try {
+    const branch = await getDefaultBranch(info.owner, info.repo);
+    setStatus('Listing files…');
+    const all = await getTree(info.owner, info.repo, branch);
+    const files = all.filter(p =>
+      /\.(mmd|md)$/i.test(p) &&
+      !p.startsWith('.') &&
+      !/(^|\/)readme\.md$/i.test(p)
+    ).sort((a, b) => a.localeCompare(b));
+
+    if (!files.length) {
+      setStatus('');
+      gallery.innerHTML = '<div class="empty">No .mmd or .md files found in this repository.</div>';
+      return;
+    }
+
+    setStatus(`Found ${files.length} file(s) — rendering…`);
+    let rendered = 0;
+
+    for (const path of files) {
+      let text;
+      try { text = await getRaw(info.owner, info.repo, branch, path); }
+      catch (e) { console.warn('skipping', path, e); continue; }
+
+      const blocks = extractDiagrams(text);
+      if (!blocks.length) continue;
+
+      const card = document.createElement('section');
+      card.className = 'diagram';
+      const h = document.createElement('h2');
+      h.innerHTML = `<a href="https://github.com/${info.owner}/${info.repo}/blob/${branch}/${encodeURI(path)}" target="_blank" rel="noopener">${path.replace(/</g,'&lt;')}</a>`;
+      card.appendChild(h);
+
+      for (const b of blocks) {
+        await renderOne(b, card);
+        rendered++;
+      }
+      gallery.appendChild(card);
+    }
+
+    setStatus(`Rendered ${rendered} diagram(s) from ${files.length} file(s).`);
+  } catch (e) {
+    console.error(e);
+    setStatus(e.message || String(e), true);
+  }
+}
+
+main();
+</script>
+</body>
+</html>
