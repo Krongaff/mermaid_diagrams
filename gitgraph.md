@@ -1,6 +1,5 @@
 %%{init: {
   'theme': 'base',
-  'themeCSS': 'svg { background-color:#ffffff !important; }',
   'themeVariables': {
     'background': '#ffffff',
     'git0': '#000000',
@@ -12,7 +11,7 @@
     'commitLabelColor': '#000000',
     'commitLabelBackground': '#ffffff'
   },
-  'gitGraph': { 'mainBranchName': 'bvl timeline' }
+  'gitGraph': { 'mainBranchName': 'bvl_timeline' }
 }}%%
 gitGraph
    commit id: "2025-JAN"
@@ -27,6 +26,6 @@ gitGraph
    commit id: "2026-June bvra meeting @ Ivana's"
    branch details
    commit id: "2026-June details"
-   checkout "bvl timeline"
+   checkout bvl_timeline
    branch more
    commit id: "2026-June more"
